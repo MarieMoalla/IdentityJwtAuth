@@ -1,0 +1,62 @@
+[
+  {
+    "ContainingType": "Identity.Endpoints.UserEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CLogIn\u003Eb__2_0",
+    "RelativePath": "login",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Identity.Models.SignInUserModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Identity.Endpoints.UserEndpoints\u002B\u003C\u003Ec__DisplayClass1_0",
+    "Method": "\u003CRegisterUser\u003Eb__0",
+    "RelativePath": "user",
+    "HttpMethod": "POST",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "Identity.Models.ApplicationUserDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Identity.Endpoints.UserEndpoints\u002B\u003C\u003Ec",
+    "Method": "\u003CGetUsers\u003Eb__3_0",
+    "RelativePath": "users",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
+  }
+]
