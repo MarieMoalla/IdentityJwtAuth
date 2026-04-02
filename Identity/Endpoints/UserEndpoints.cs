@@ -35,12 +35,10 @@ namespace Identity.Endpoints
         public static void GetUsers(this WebApplication app)
         {
             Console.WriteLine("Setting up GetUsers endpoint");
-            app.MapGet("/users", async (IAuthService authService) =>
+            app.MapGet("/users", async (HttpContext context, IAuthService authService) =>
             {
-                Console.WriteLine("GetUsers endpoint hit");
-
-                var users = await authService.GetUsers();
-                return Results.Ok(users);
+                Console.WriteLine("User identity: " + context.User.Identity?.IsAuthenticated);
+                return Results.Ok(await authService.GetUsers());
             }).RequireAuthorization();
         }
     }

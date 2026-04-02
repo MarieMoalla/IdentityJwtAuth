@@ -19,10 +19,10 @@ builder.Logging.AddConsole();
 // wen someon inject iotion it will trigger the configuration of JwtOptions using the JwtOptionsSetup class, which binds the configuration values from appsettings.json to the JwtOptions class.
 builder.Services.ConfigureOptions<JwtOptionsSetup>();
 // add identity services
-builder.Services.AddAuthentication()
-    .AddJwtBearer(options =>
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
     {
-
         options.SaveToken = true;
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -31,21 +31,26 @@ builder.Services.AddAuthentication()
             ValidateAudience = true,
             ValidAudience = builder.Configuration["Jwt:Audience"],
             ValidateLifetime = true,
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secretkey"]!)),
             ValidateIssuerSigningKey = true,
-            RequireExpirationTime = true
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secretkey"]!))
         };
     });
-builder.Services.AddAuthorization();
-//builder.Services.AddAuthorization(options => {
+// When you call .RequireAuthorization() without specifying anything, ASP.NET Core uses the default authorization policy. That default policy does not automatically say “use JWT”. It uses whatever the default authentication scheme is at that moment.
+// Because you’re using AddIdentity, the default scheme is typically the Identity cookie scheme, not JWT.
+// So what was happening?
+// .RequireAuthorization() triggered authorization.
+// Authorization tried to authenticate using the cookie scheme.
+// You sent a Bearer token, not a cookie.
+// No valid authentication occurred.
 
-//    options.AddPolicy("ApiKeyPolicy", policy =>
-//    {
-//        policy.AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme);
-//        policy.RequireAuthenticatedUser();
-//    });
-//});
+//The endpoint effectively became unreachable.
+builder.Services.AddAuthorization(options =>
+{
+    options.DefaultPolicy = new AuthorizationPolicyBuilder(JwtBearerDefaults.AuthenticationScheme)
+        .RequireAuthenticatedUser()
+        .Build();
+});
 
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
@@ -72,7 +77,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 
-    // app.RunMigrations();
+    app.RunMigrations();
 }
 
 /// <summary>
